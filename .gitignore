@@ -1,6 +1,8 @@
 # Data
 *.csv
 *.xlsx
+!data_france.xlsx
+!data_brazil.xlsx
 *.xls
 *.json
 *.parquet

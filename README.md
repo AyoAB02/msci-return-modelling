@@ -1,32 +1,34 @@
 # MSCI Index Return Modelling & Trading Strategy
 
-Multi-factor regression modelling of MSCI country index returns with full econometric diagnostics, a Covid-19 event study, long/short trading strategy, and time-varying volatility analysis.
+Multi-factor regression modelling of MSCI country index returns (France and Brazil) with full econometric diagnostics, a Covid-19 event study, and time-varying volatility analysis.
 
 ## Overview
 
-This project applies a comprehensive econometric toolkit to model returns across MSCI country indices. It combines cross-sectional factor analysis with event study methodology to assess the impact of Covid-19 on global equity markets, then develops a systematic long/short trading strategy informed by the regression results.
+This project applies a comprehensive econometric toolkit to model monthly log returns across MSCI France and MSCI Brazil indices over 20 years (2005-2025). It combines OLS regression analysis with GARCH volatility modelling and event study methodology to assess the impact of major crises on global equity markets.
 
 ## Methodology
 
-- **Multi-Factor Regression** — OLS and robust regression of MSCI index returns against macroeconomic and financial factors
-- **Full Diagnostics** — heteroscedasticity tests (Breusch-Pagan, White), autocorrelation (Durbin-Watson, Breusch-Godfrey), normality (Jarque-Bera), multicollinearity (VIF)
-- **Covid-19 Event Study** — abnormal return estimation around the pandemic onset
-- **Long/Short Trading Strategy** — systematic strategy construction based on factor signals
-- **Time-Varying Volatility** — GARCH/EGARCH modelling of conditional volatility across indices
+- **Descriptive Statistics** — return distributions, skewness, kurtosis, Jarque-Bera normality tests
+- **OLS Regression** — France returns as a global developed-market factor for Brazil
+- **Diagnostic Tests** — Breusch-Pagan (heteroscedasticity), Durbin-Watson (autocorrelation), residual analysis
+- **GARCH(1,1) Volatility** — conditional variance modelling with GFC and Covid-19 period highlighting
+- **Covid-19 Event Study** — pre/during/post comparison of return and volatility regimes
 
 ## Tools & Libraries
 
-- **Python** (pandas, NumPy, statsmodels, arch, matplotlib, seaborn)
-- Econometric diagnostics suite
-- GARCH family volatility models
-- Event study methodology
+- **Python** (pandas, NumPy, SciPy, statsmodels, arch, matplotlib)
+- Bloomberg Terminal data exports (MSCI country indices)
 
 ## Key Outputs
 
-- Factor model regression tables with diagnostic test results
-- Covid-19 event study cumulative abnormal returns
-- Trading strategy performance metrics and equity curve
-- Conditional volatility time series plots
+- OLS regression table with diagnostic test results
+- GARCH(1,1) conditional variance time series
+- Return distribution histograms and scatter analysis
+- Covid-19 event study comparison table
+
+## Sample Output
+
+![GARCH Volatility](garch_volatility.png)
 
 ## Module
 
@@ -34,4 +36,4 @@ Econometric Analysis for Finance — MSc Finance & Financial Technology, Henley 
 
 ## Usage
 
-*Jupyter notebook with full analysis and visualisations coming soon.*
+Open [`msci_return_modelling.ipynb`](msci_return_modelling.ipynb) for the full analysis. Bloomberg data files (`data_france.xlsx`, `data_brazil.xlsx`) are included.
